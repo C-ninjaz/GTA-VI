@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "pricedown";
+  src: url("./pricedown.otf");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "pricedown", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: #000;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Landing page base styles */
+.landing {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Navbar */
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+.navbar .lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navbar .line {
+  height: clamp(4px, 0.5vw, 8px);
+  background: white;
+}
+
+.navbar .line:nth-child(1) { width: clamp(30px, 5vw, 60px); }
+.navbar .line:nth-child(2) { width: clamp(20px, 3.5vw, 40px); }
+.navbar .line:nth-child(3) { width: clamp(12px, 2vw, 24px); }
+
+.navbar h3 {
+  color: white;
+  font-size: clamp(1.2rem, 3vw, 2.25rem);
+  margin-top: -4px;
+  line-height: 1;
+}
+
+/* Images container - THIS IS KEY FOR LAYERING */
+.imagesdiv {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sky - Layer 1 (back) */
+.sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Background/City - Layer 2 */
+.bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+/* Text - Layer 3 (BEHIND character) */
+.text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: white;
+  text-transform: lowercase;
+  pointer-events: none;
+}
+
+.text h1 {
+  font-size: clamp(4rem, 15vw, 12rem);
+  line-height: 0.85;
+  margin: 0;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Character - Layer 4 (FRONT - in front of text) */
+.character {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Bottom bar - Layer 5 (topmost) */
+.btmbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  padding: clamp(1.5rem, 4vw, 3.75rem) clamp(1rem, 4vw, 2.5rem);
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btmbar .scroll-indicator {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  color: white;
+}
+
+.btmbar .scroll-indicator i {
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.btmbar .scroll-indicator h3 {
+  font-size: clamp(0.75rem, 1.5vw, 1.25rem);
+  font-family: 'Helvetica Now Display', Helvetica, Arial, sans-serif;
+}
+
+.btmbar .platform-logos {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: clamp(25px, 5vw, 55px);
+}
+
+/* Second section */
+.second-section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: black;
+  padding: clamp(2rem, 5vw, 4rem);
+}
+
+.cntnr {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  color: white;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.limg {
+  position: relative;
+  flex: 1;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.limg img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.rg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2rem) 0;
+}
+
+.rg h1 {
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  line-height: 1;
+  margin: 0;
+}
+
+.rg p {
+  font-size: clamp(0.9rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  font-family: 'Helvetica Now Display', Helvetica, Arial, sans-serif;
+  opacity: 0.9;
+}
+
+.rg button {
+  background: #eab308;
+  color: black;
+  font-size: clamp(1.25rem, 2.5vw, 2.25rem);
+  padding: clamp(1rem, 2vw, 2.5rem) clamp(2rem, 4vw, 2.5rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.3s ease;
+  width: fit-content;
+}
+
+.rg button:hover {
+  background: #fbbf24;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+/* Mobile (up to 768px) */
+@media (max-width: 768px) {
+  .text {
+    top: 8%;
+  }
+  
+  .text h1 {
+    font-size: clamp(3rem, 18vw, 6rem);
+  }
+  
+  .character {
+    bottom: 0;
+    height: 75vh;
+    max-height: 600px;
+  }
+  
+  .cntnr {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .limg {
+    min-height: 300px;
+  }
+  
+  .rg {
+    align-items: center;
+  }
+  
+  .rg button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .text {
+    top: 5%;
+  }
+  
+  .text h1 {
+    font-size: clamp(5rem, 12vw, 8rem);
+  }
+  
+  .character {
+    bottom: -5%;
+    height: 85vh;
+  }
+}
+
+/* Laptop (1025px - 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .text {
+    top: 3%;
+  }
+  
+  .text h1 {
+    font-size: clamp(6rem, 12vw, 10rem);
+  }
+  
+  .character {
+    bottom: -10%;
+    height: 95vh;
+  }
+}
+
+/* Desktop (1441px+) */
+@media (min-width: 1441px) {
+  .text {
+    top: 2%;
+  }
+  
+  .text h1 {
+    font-size: 12rem;
+  }
+  
+  .character {
+    bottom: -15%;
+    height: 110vh;
+  }
+}
+
+/* Ultra-wide (1921px+) */
+@media (min-width: 1921px) {
+  .text {
+    top: 0%;
+  }
+  
+  .text h1 {
+    font-size: 14rem;
+  }
+  
+  .character {
+    bottom: -20%;
+    height: 120vh;
+  }
+}
