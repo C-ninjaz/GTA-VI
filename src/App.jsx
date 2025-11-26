@@ -287,10 +287,7 @@ function App() {
                 <h1>Still Running,</h1>
                 <h1>Not Hunting</h1>
                 <p>
-                  Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                  Distinctio possimus, asperiores nam, omnis inventore nesciunt
-                  a architecto eveniet saepe, ducimus necessitatibus at
-                  voluptate.
+                  Grand Theft Auto VI is an upcoming open-world action-adventure game from Rockstar Games, set in the fictional, Florida-inspired state of Leonida and its Vice City. It follows the criminal duo of Jason Duval and Lucia Caminos, and is scheduled for release on 19 November 2026 for PlayStation 5 and Xbox Series X/S, following its formal reveal in December 2023.
                 </p>
                 <button>Download Now</button>
               </div>
